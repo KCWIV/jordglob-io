@@ -11,7 +11,8 @@ export class JordglobAudio {
     this.musicEnabled = false;
     this.musicTimer = null;
     this.musicMaster = null;
-    this.delayNode = null;
+    this.musicChain = [];
+    this.stopCleanupTimer = null;
     this.chordStep = 0;
 
     // Warm C418-inspired dreamy ambient chords (Fmaj7 -> Dm9 -> Bbmaj7 -> C6)
@@ -213,18 +214,20 @@ export class JordglobAudio {
   startMusic() {
     const ctx = this.ensureContext();
     if (!ctx) return;
+    if (this.stopCleanupTimer) {
+      clearTimeout(this.stopCleanupTimer);
+      this.stopCleanupTimer = null;
+    }
     this.musicEnabled = true;
 
     if (!this.musicMaster) {
       this.musicMaster = ctx.createGain();
       this.musicMaster.gain.setValueAtTime(0.001, ctx.currentTime);
 
-      // Gentle low-pass filter for warm "felt piano" tone
       const warmth = ctx.createBiquadFilter();
       warmth.type = 'lowpass';
       warmth.frequency.setValueAtTime(1450, ctx.currentTime);
 
-      // Soft algorithmic echo delay for dreamy space
       const delay = ctx.createDelay(1.0);
       delay.delayTime.setValueAtTime(0.42, ctx.currentTime);
       const feedback = ctx.createGain();
@@ -239,14 +242,16 @@ export class JordglobAudio {
       feedback.connect(delay);
       delay.connect(wet);
       wet.connect(ctx.destination);
-      this.delayNode = delay;
+      this.musicChain = [this.musicMaster, warmth, delay, feedback, wet];
     }
 
     this.musicMaster.gain.cancelScheduledValues(ctx.currentTime);
-    this.musicMaster.gain.setTargetAtTime(0.42, ctx.currentTime, 0.6);
+    this.musicMaster.gain.setTargetAtTime(0.42, ctx.currentTime, 0.5);
 
     this.scheduleAmbientBar();
-    this.musicTimer = setInterval(() => this.scheduleAmbientBar(), 4200);
+    this.musicTimer = setInterval(() => {
+      if (!document.hidden) this.scheduleAmbientBar();
+    }, 4200);
   }
 
   stopMusic() {
@@ -257,7 +262,17 @@ export class JordglobAudio {
     }
     if (this.ctx && this.musicMaster) {
       this.musicMaster.gain.cancelScheduledValues(this.ctx.currentTime);
-      this.musicMaster.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.35);
+      this.musicMaster.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25);
+      // Disconnect audio graph after fade-out so idle CPU drops to 0%
+      this.stopCleanupTimer = setTimeout(() => {
+        if (!this.musicEnabled) {
+          this.musicChain.forEach((node) => {
+            try { node.disconnect(); } catch (_) {}
+          });
+          this.musicChain = [];
+          this.musicMaster = null;
+        }
+      }, 900);
     }
   }
 

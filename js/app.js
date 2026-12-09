@@ -92,15 +92,15 @@ function renderAmbientParticles(biome) {
   if (biome === 'overworld') return;
 
   const isSnow = biome === 'snow';
-  const count = isSnow ? 28 : 22;
+  const count = isSnow ? 12 : 10;
 
   for (let i = 0; i < count; i++) {
     const p = document.createElement('div');
     p.className = isSnow ? 'snowflake' : 'ember';
-    p.style.left = `${Math.random() * 100}%`;
-    p.style.animationDuration = `${(isSnow ? 5.5 : 4.2) + Math.random() * 5}s`;
-    p.style.animationDelay = `${-Math.random() * 8}s`;
-    const size = 4 + Math.floor(Math.random() * 4);
+    p.style.left = `${(i / count) * 96 + 2}%`;
+    p.style.animationDuration = `${(isSnow ? 6 : 4.8) + (i % 4) * 1.4}s`;
+    p.style.animationDelay = `${-(i * 0.9)}s`;
+    const size = 5 + (i % 3);
     p.style.width = `${size}px`;
     p.style.height = `${size}px`;
     ambientLayer.appendChild(p);
