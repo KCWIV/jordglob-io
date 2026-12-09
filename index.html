@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jordglob.io — A Blocky World Waiting for Its Builder</title>
+  <meta name="description" content="Jordglob (Swedish for globe) — an interactive voxel globe billboard on jordglob.io. Privately held by a fan and available for the next great blocky world." />
+
+  <!-- Open Graph / X Card for shareable link previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jordglob.io/" />
+  <meta property="og:title" content="jordglob.io — Spin the Voxel Jordglob" />
+  <meta property="og:description" content="Jordglob is Swedish for globe. Tap to collect sparks, switch biomes, or inquire about acquiring jordglob.io." />
+  <meta property="og:image" content="https://jordglob.io/og-image.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://jordglob.io/" />
+  <meta name="twitter:title" content="jordglob.io — Spin the Voxel Jordglob" />
+  <meta name="twitter:description" content="Tap the voxel globe for XP sparks & switch biomes. Privately owned domain available for the next legendary sandbox game." />
+  <meta name="twitter:image" content="https://jordglob.io/og-image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="level-toast" class="level-toast" role="status" aria-live="polite"></div>
+
+  <main id="world-stage" class="world-stage" data-biome="overworld">
+    <!-- Sky Props -->
+    <div class="sky-celestial" aria-hidden="true"></div>
+    <div class="clouds-layer" aria-hidden="true">
+      <div class="pixel-cloud cloud-1"></div>
+      <div class="pixel-cloud cloud-2"></div>
+      <div class="pixel-cloud cloud-3"></div>
+    </div>
+    <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+    <!-- Top Controls: Biome Switcher + Audio Toggles -->
+    <header class="top-bar">
+      <div class="biome-group" role="group" aria-label="Select Biome">
+        <button type="button" class="mc-btn-green mc-btn-sm" data-set-biome="overworld">🌲 Overworld</button>
+        <button type="button" class="mc-btn mc-btn-sm" data-set-biome="nether">🔥 Nether</button>
+        <button type="button" class="mc-btn mc-btn-sm" data-set-biome="snow">❄️ Snowy Tundra</button>
+      </div>
+      <div class="audio-group" role="group" aria-label="Audio Controls">
+        <button type="button" id="sfx-toggle" class="mc-btn mc-btn-sm">🔊 SFX: ON</button>
+        <button type="button" id="music-toggle" class="mc-btn mc-btn-sm">🎵 Music: OFF</button>
+      </div>
+    </header>
+
+    <!-- Main Hero -->
+    <section class="hero">
+      <div class="title-wrap">
+        <h1 class="mc-title">JORDGLOB.IO</h1>
+        <button type="button" id="splash-btn" class="mc-splash" title="Click for another splash!">
+          Swedish for Globe!
+        </button>
+      </div>
+
+      <p class="subtitle-pill">
+        Tap the globe to collect XP sparks · Drag to spin · Pick a biome above!
+      </p>
+
+      <!-- Interactive 3D Voxel Globe -->
+      <div class="globe-zone">
+        <canvas id="globe-canvas" aria-label="Interactive 3D Voxel Jordglob. Drag to spin or tap to collect sparks."></canvas>
+        <div class="globe-hint">↔ Drag to spin · Click to mine sparks</div>
+      </div>
+
+      <!-- Classic Green XP Level Bar -->
+      <div class="xp-hud" aria-live="polite">
+        <div class="xp-meta">
+          <span id="xp-count">SPARKS: 0</span>
+          <span>LVL <span id="xp-level" class="xp-level-num">0</span></span>
+        </div>
+        <div class="xp-bar-track">
+          <div id="xp-fill" class="xp-bar-fill"></div>
+          <div class="xp-bar-ticks"></div>
+        </div>
+      </div>
+
+      <!-- Warm Oak Wooden Signpost CTA -->
+      <div class="oak-sign">
+        <div class="sign-copy">
+          <div class="sign-kicker">★ WANT THIS WORLD?</div>
+          <p class="sign-text">
+            <strong>jordglob.io</strong> is held by a fan and available for whoever builds the next legendary blocky adventure.
+          </p>
+        </div>
+        <div class="sign-actions">
+          <button type="button" class="mc-btn-green" data-open-book="inquiry">Claim / Contact</button>
+          <button type="button" class="mc-btn" data-open-book="letter">Read the Note</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blocky Ground Strip Footer -->
+    <footer class="ground-footer">
+      <div class="ground-top"></div>
+      <div class="ground-dirt">
+        <div class="footer-inner">
+          <span>jordglob.io — Handcrafted Voxel Billboard</span>
+          <span>Independent site · Not affiliated with Mojang AB or Microsoft</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Book & Quill Modal -->
+  <div id="book-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="book-title">
+    <div class="book-page">
+      <button type="button" id="book-close" class="book-close" aria-label="Close">X</button>
+
+      <div class="book-tabs">
+        <button type="button" id="tab-inquiry" class="book-tab active">Send a Note</button>
+        <button type="button" id="tab-letter" class="book-tab">Read the Letter</button>
+      </div>
+
+      <!-- Tab 1: Inquiry Form -->
+      <div id="pane-inquiry">
+        <h2 id="book-title" class="book-heading">Inquire About jordglob.io</h2>
+        <p class="book-body">
+          Drop a quick message or offer below. Safe, simple transfer via Escrow.com when ready.
+        </p>
+
+        <form id="inquiry-form" class="book-form">
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+          <div>
+            <label for="f-name" class="book-label">YOUR NAME OR HANDLE</label>
+            <input id="f-name" name="name" type="text" required placeholder="e.g. Markus / @notch" class="book-input" />
+          </div>
+
+          <div>
+            <label for="f-email" class="book-label">YOUR EMAIL</label>
+            <input id="f-email" name="email" type="email" required placeholder="you@studio.com" class="book-input" />
+          </div>
+
+          <div>
+            <label for="f-msg" class="book-label">MESSAGE OR OFFER</label>
+            <textarea id="f-msg" name="message" required placeholder="Hey! Let's talk about jordglob.io..." class="book-textarea"></textarea>
+          </div>
+
+          <div class="book-footer-row">
+            <span class="book-note-small">Direct owner · Replies in 24h</span>
+            <button type="submit" id="submit-btn" class="mc-btn-green">Sign &amp; Send</button>
+          </div>
+
+          <div id="form-status" class="form-status hidden" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- Tab 2: Friendly Owner Note -->
+      <div id="pane-letter" class="hidden">
+        <h2 class="book-heading">Hey there, World-Builder.</h2>
+        <p class="book-body">
+          I've loved blocky sandbox games for years. When rumors sparked about a spiritual successor and the Swedish word <strong>jordglob</strong> ("globe"), I grabbed <strong>jordglob.io</strong> so it would stay clean, fun, and ad-free.
+        </p>
+        <p class="book-body">
+          If you're crafting the next great voxel adventure and want a memorable home for it, I'd love to hand over the keys.
+        </p>
+        <div class="book-footer-row">
+          <span class="book-note-small"><em>— Owner of jordglob.io</em></span>
+          <button type="button" class="mc-btn-green" data-open-book="inquiry">Write Back →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,780 @@
+/* ==========================================================================
+   jordglob.io — Handcrafted Blocky Biome Styles
+   100% original pixel art & voxel styling (zero external CSS frameworks)
+   ========================================================================== */
+
+:root {
+  --ink-dark: #2b1a0a;
+  --ink-mid: #593514;
+  --shadow-hard: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'VT323', 'Courier New', monospace;
+  color: #f8fafc;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-pixel {
+  font-family: 'Silkscreen', 'Courier New', monospace;
+}
+
+.font-retro {
+  font-family: 'VT323', 'Courier New', monospace;
+}
+
+/* ==========================================================================
+   MAIN WORLD STAGE & BIOME SKIES
+   ========================================================================== */
+.world-stage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: background 0.6s ease;
+}
+
+.world-stage[data-biome="overworld"] {
+  background: linear-gradient(180deg, #56a5ff 0%, #8bc6ff 56%, #cbe8ff 100%);
+}
+
+.world-stage[data-biome="nether"] {
+  background: linear-gradient(180deg, #210707 0%, #4b1212 52%, #7f2014 100%);
+}
+
+.world-stage[data-biome="snow"] {
+  background: linear-gradient(180deg, #6e9fd1 0%, #aecfe9 58%, #e4f2fc 100%);
+}
+
+/* ==========================================================================
+   SKY PROPS: SUN / MOON / CLOUDS / AMBIENT PARTICLES
+   ========================================================================== */
+.sky-celestial {
+  position: absolute;
+  top: 28px;
+  right: 36px;
+  width: 60px;
+  height: 60px;
+  background: #fff59d;
+  border: 4px solid #fde047;
+  box-shadow: 0 0 48px rgba(254, 240, 138, 0.9);
+  pointer-events: none;
+  transition: all 0.6s ease;
+  z-index: 1;
+}
+
+.world-stage[data-biome="nether"] .sky-celestial {
+  background: #f97316;
+  border-color: #fb923c;
+  box-shadow: 0 0 65px rgba(249, 115, 22, 0.75);
+  opacity: 0.75;
+}
+
+.world-stage[data-biome="snow"] .sky-celestial {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  box-shadow: 0 0 42px rgba(255, 255, 255, 0.85);
+}
+
+.clouds-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.5s ease;
+}
+
+.world-stage[data-biome="nether"] .clouds-layer {
+  opacity: 0.14;
+}
+
+@keyframes driftCloud {
+  0% { transform: translateX(-180px); }
+  100% { transform: translateX(calc(100vw + 180px)); }
+}
+
+.pixel-cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 6px 0 rgba(185, 212, 238, 0.65),
+    22px -8px 0 rgba(255, 255, 255, 0.92),
+    -20px 4px 0 rgba(255, 255, 255, 0.85);
+  left: -160px;
+}
+
+.cloud-1 { top: 64px;  width: 118px; height: 28px; animation: driftCloud 42s linear infinite; }
+.cloud-2 { top: 145px; width: 88px;  height: 22px; animation: driftCloud 56s linear infinite; animation-delay: -22s; opacity: 0.8; }
+.cloud-3 { top: 230px; width: 102px; height: 24px; animation: driftCloud 64s linear infinite; animation-delay: -41s; opacity: 0.68; }
+
+.ambient-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+@keyframes fallSnow {
+  0%   { transform: translateY(-12px) translateX(0); opacity: 0; }
+  15%  { opacity: 0.9; }
+  85%  { opacity: 0.9; }
+  100% { transform: translateY(100vh) translateX(28px); opacity: 0; }
+}
+
+@keyframes riseEmber {
+  0%   { transform: translateY(100vh) scale(1); opacity: 0; }
+  20%  { opacity: 0.95; }
+  80%  { opacity: 0.85; }
+  100% { transform: translateY(-20px) scale(0.5); opacity: 0; }
+}
+
+.snowflake {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+  animation: fallSnow linear infinite;
+}
+
+.ember {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fbbf24;
+  box-shadow: 0 0 10px #f97316;
+  animation: riseEmber linear infinite;
+}
+
+/* ==========================================================================
+   TOP BAR (BIOME SWITCHER + AUDIO CONTROLS)
+   ========================================================================== */
+.top-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.biome-group,
+.audio-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   CLASSIC CHUNKY MINECRAFT-INSPIRED BUTTONS
+   ========================================================================== */
+.mc-btn,
+.mc-btn-green,
+.mc-btn-amber {
+  font-family: 'Silkscreen', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 10px 14px;
+  border: 3px solid #1e1e1e;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.36),
+    inset -3px -4px 0 rgba(0, 0, 0, 0.4),
+    var(--shadow-hard);
+  cursor: pointer;
+  transition: filter 0.08s ease, transform 0.06s ease, border-color 0.08s ease;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.mc-btn {
+  background: linear-gradient(180deg, #8e8e8e 0%, #757575 55%, #666666 100%);
+}
+
+.mc-btn:hover {
+  background: linear-gradient(180deg, #74985f 0%, #5c8347 55%, #4d7339 100%);
+  border-color: #ffffff;
+  color: #ffffa0;
+}
+
+.mc-btn-green {
+  background: linear-gradient(180deg, #65c243 0%, #4ea331 55%, #3d8724 100%);
+  border-color: #193610;
+  text-shadow: 2px 2px 0 #1b3d10;
+}
+
+.mc-btn-green:hover {
+  filter: brightness(1.08);
+  border-color: #dcfce7;
+  color: #fef08a;
+}
+
+.mc-btn-amber {
+  background: linear-gradient(180deg, #e09a2b 0%, #c67c19 55%, #a15f0e 100%);
+  border-color: #3a2004;
+}
+
+.mc-btn-amber:hover {
+  filter: brightness(1.1);
+  border-color: #fef3c7;
+  color: #fef08a;
+}
+
+.mc-btn:active,
+.mc-btn-green:active,
+.mc-btn-amber:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 rgba(0, 0, 0, 0.35),
+    inset -2px -2px 0 rgba(255, 255, 255, 0.2);
+}
+
+.mc-btn-sm {
+  font-size: 11px;
+  padding: 8px 11px;
+}
+
+/* ==========================================================================
+   HERO STAGE
+   ========================================================================== */
+.hero {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.mc-title {
+  margin: 0;
+  font-family: 'Silkscreen', 'Courier New', monospace;
+  font-size: clamp(32px, 6.2vw, 60px);
+  line-height: 1.05;
+  color: #f1f5f9;
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 2px 0 #9ca3af,
+    0 4px 0 #6b7280,
+    0 6px 0 #4b5563,
+    0 9px 0 #1f2937,
+    5px 12px 0 rgba(0, 0, 0, 0.32);
+}
+
+@keyframes mcSplash {
+  0%, 100% { transform: rotate(-10deg) scale(1); }
+  50% { transform: rotate(-10deg) scale(1.09); }
+}
+
+.mc-splash {
+  position: absolute;
+  right: -18px;
+  bottom: -18px;
+  font-family: 'Silkscreen', 'Courier New', monospace;
+  font-size: clamp(11px, 1.8vw, 14px);
+  color: #ffea00;
+  text-shadow: 2px 2px 0 #3f3600;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  animation: mcSplash 1.35s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.subtitle-pill {
+  margin: 18px 0 8px;
+  padding: 6px 16px;
+  font-size: clamp(20px, 3vw, 24px);
+  line-height: 1.25;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.82);
+  border: 3px solid rgba(15, 23, 42, 0.22);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+  transition: all 0.4s ease;
+}
+
+.world-stage[data-biome="nether"] .subtitle-pill {
+  color: #fde68a;
+  background: rgba(24, 6, 6, 0.72);
+  border-color: rgba(249, 115, 22, 0.45);
+}
+
+/* ==========================================================================
+   INTERACTIVE GLOBE & XP BAR
+   ========================================================================== */
+.globe-zone {
+  position: relative;
+  width: min(330px, 82vw);
+  height: min(330px, 82vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+#globe-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.globe-hint {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-size: 17px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Classic green Minecraft XP bar */
+.xp-hud {
+  width: 100%;
+  max-width: 340px;
+  margin: 4px 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.xp-meta {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-family: 'Silkscreen', monospace;
+  font-size: 11px;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.75);
+}
+
+.xp-level-num {
+  font-size: 18px;
+  color: #80ff20;
+  text-shadow:
+    2px 0 0 #142805,
+    -2px 0 0 #142805,
+    0 2px 0 #142805,
+    0 -2px 0 #142805;
+  line-height: 1;
+}
+
+.xp-bar-track {
+  width: 100%;
+  height: 14px;
+  background: #1b2416;
+  border: 3px solid #111111;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.5), 0 3px 0 rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(180deg, #9bff47 0%, #6ee01c 60%, #4da810 100%);
+  transition: width 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.xp-bar-ticks {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 1px),
+    rgba(0, 0, 0, 0.45) calc(10% - 1px),
+    rgba(0, 0, 0, 0.45) 10%
+  );
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   OAK WOODEN SIGNPOST CTA
+   ========================================================================== */
+.oak-sign {
+  width: 100%;
+  max-width: 640px;
+  background-color: #b78c56;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(78, 52, 24, 0.18) 0px,
+      rgba(78, 52, 24, 0.18) 2px,
+      transparent 2px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 10px,
+      rgba(0, 0, 0, 0.04) 10px,
+      rgba(0, 0, 0, 0.04) 20px
+    );
+  border: 4px solid #593b1d;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 232, 195, 0.36),
+    inset -3px -3px 0 rgba(62, 39, 16, 0.45),
+    0 10px 26px rgba(0, 0, 0, 0.34);
+  padding: 18px 20px;
+  color: var(--ink-dark);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+}
+
+.sign-copy {
+  flex: 1 1 280px;
+}
+
+.sign-kicker {
+  font-family: 'Silkscreen', monospace;
+  font-size: 11px;
+  color: var(--ink-mid);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.sign-text {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink-dark);
+}
+
+.sign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   BLOCKY GROUND STRIP & FOOTER
+   ========================================================================== */
+.ground-footer {
+  position: relative;
+  z-index: 10;
+  margin-top: auto;
+}
+
+.ground-top {
+  height: 20px;
+  background-image: linear-gradient(
+    90deg,
+    #5cb83b 0 18px,
+    #4ea331 18px 36px,
+    #66c443 36px 54px,
+    #4aa02c 54px 72px
+  );
+  background-size: 72px 100%;
+  border-top: 3px solid #7fe359;
+  border-bottom: 3px solid #3c7d24;
+  transition: all 0.4s ease;
+}
+
+.world-stage[data-biome="nether"] .ground-top {
+  background-image: linear-gradient(
+    90deg,
+    #7f1d1d 0 18px,
+    #991b1b 18px 36px,
+    #b91c1c 36px 54px,
+    #7f1d1d 54px 72px
+  );
+  border-top-color: #f97316;
+  border-bottom-color: #450a0a;
+}
+
+.world-stage[data-biome="snow"] .ground-top {
+  background-image: linear-gradient(
+    90deg,
+    #ffffff 0 18px,
+    #e2e8f0 18px 36px,
+    #f8fafc 36px 54px,
+    #cbd5e1 54px 72px
+  );
+  border-top-color: #ffffff;
+  border-bottom-color: #94a3b8;
+}
+
+.ground-dirt {
+  background-color: #7c5433;
+  background-image:
+    radial-gradient(#5e3d22 18%, transparent 19%),
+    radial-gradient(#946741 18%, transparent 19%);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  padding: 12px 24px;
+  transition: background-color 0.4s ease;
+}
+
+.world-stage[data-biome="nether"] .ground-dirt {
+  background-color: #451010;
+  background-image:
+    radial-gradient(#2d0909 18%, transparent 19%),
+    radial-gradient(#6b1919 18%, transparent 19%);
+}
+
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 18px;
+  color: rgba(254, 243, 199, 0.92);
+}
+
+/* ==========================================================================
+   BOOK & QUILL MODAL
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(8, 10, 16, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.book-page {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  background-color: #f4e6c6;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35), transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 27px,
+      rgba(146, 114, 70, 0.13) 27px,
+      rgba(146, 114, 70, 0.13) 28px
+    );
+  border: 5px solid #6b4226;
+  box-shadow:
+    inset 0 0 0 3px #d9c398,
+    0 20px 48px rgba(0, 0, 0, 0.6);
+  padding: 24px;
+  color: #3b2615;
+}
+
+.book-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: 'Silkscreen', monospace;
+  font-size: 12px;
+  padding: 4px 9px;
+  background: #d9c398;
+  border: 2px solid #6b4226;
+  color: #3b2615;
+  cursor: pointer;
+}
+
+.book-close:hover {
+  background: #cbb07e;
+}
+
+.book-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.book-tab {
+  font-family: 'Silkscreen', monospace;
+  font-size: 11px;
+  padding: 6px 10px;
+  background: #e4d1aa;
+  border: 2px solid #8c6239;
+  color: #5c3d22;
+  cursor: pointer;
+}
+
+.book-tab.active {
+  background: #6b4226;
+  color: #fef3c7;
+  border-color: #3b2615;
+}
+
+.book-heading {
+  margin: 0 0 8px;
+  font-size: 32px;
+  line-height: 1.05;
+  color: #2b1a0a;
+}
+
+.book-body {
+  margin: 0 0 12px;
+  font-size: 21px;
+  line-height: 1.3;
+  color: #3b2615;
+}
+
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.book-label {
+  display: block;
+  font-family: 'Silkscreen', monospace;
+  font-size: 10px;
+  color: #5c3d22;
+  margin-bottom: 4px;
+}
+
+.book-input,
+.book-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  background: #fbf4e4;
+  border: 2px solid #8c6239;
+  font-family: 'VT323', monospace;
+  font-size: 21px;
+  color: #2b1a0a;
+  outline: none;
+}
+
+.book-input:focus,
+.book-textarea:focus {
+  border-color: #4ea331;
+}
+
+.book-textarea {
+  resize: vertical;
+  min-height: 82px;
+}
+
+.book-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.book-note-small {
+  font-size: 17px;
+  color: #6b4226;
+}
+
+.form-status {
+  margin-top: 8px;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: bold;
+}
+
+.form-status.success { color: #246b17; }
+.form-status.error { color: #991b1b; }
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION (LEVEL UP!)
+   ========================================================================== */
+.level-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-80px);
+  z-index: 90;
+  background: rgba(20, 24, 32, 0.92);
+  border: 3px solid #80ff20;
+  padding: 10px 18px;
+  font-family: 'Silkscreen', monospace;
+  font-size: 12px;
+  color: #80ff20;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.level-toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 640px) {
+  .top-bar {
+    justify-content: center;
+    padding-top: 14px;
+  }
+  .sky-celestial {
+    width: 44px;
+    height: 44px;
+    top: 14px;
+    right: 14px;
+  }
+  .mc-splash {
+    right: -4px;
+    bottom: -20px;
+  }
+  .oak-sign {
+    text-align: center;
+    justify-content: center;
+  }
+  .sign-actions {
+    width: 100%;
+    justify-content: center;
+  }
+}
