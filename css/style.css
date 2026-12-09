@@ -198,12 +198,12 @@ body {
 .mc-btn-green,
 .mc-btn-amber {
   font-family: 'Silkscreen', 'Courier New', monospace;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.2;
-  padding: 10px 14px;
+  padding: 12px 18px;
   border: 3px solid #1e1e1e;
   color: #ffffff;
-  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.72);
   box-shadow:
     inset 3px 3px 0 rgba(255, 255, 255, 0.36),
     inset -3px -4px 0 rgba(0, 0, 0, 0.4),
@@ -214,7 +214,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .mc-btn {
@@ -260,8 +260,8 @@ body {
 }
 
 .mc-btn-sm {
-  font-size: 11px;
-  padding: 8px 11px;
+  font-size: 13px;
+  padding: 9px 14px;
 }
 
 /* ==========================================================================
@@ -271,9 +271,9 @@ body {
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 820px;
+  max-width: 880px;
   margin: 0 auto;
-  padding: 20px 20px 28px;
+  padding: 18px 20px 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -289,16 +289,16 @@ body {
 .mc-title {
   margin: 0;
   font-family: 'Silkscreen', 'Courier New', monospace;
-  font-size: clamp(32px, 6.2vw, 60px);
+  font-size: clamp(38px, 7vw, 72px);
   line-height: 1.05;
-  color: #f1f5f9;
+  color: #ffffff;
   letter-spacing: 0.04em;
   text-shadow:
     0 2px 0 #9ca3af,
     0 4px 0 #6b7280,
     0 6px 0 #4b5563,
     0 9px 0 #1f2937,
-    5px 12px 0 rgba(0, 0, 0, 0.32);
+    5px 12px 0 rgba(0, 0, 0, 0.35);
 }
 
 @keyframes mcSplash {
@@ -322,21 +322,21 @@ body {
 }
 
 .subtitle-pill {
-  margin: 6px 0 8px;
-  padding: 6px 16px;
-  font-size: clamp(20px, 3vw, 24px);
-  line-height: 1.25;
+  margin: 8px 0 8px;
+  padding: 8px 20px;
+  font-size: clamp(24px, 3.2vw, 30px);
+  line-height: 1.2;
   color: #0f172a;
-  background: rgba(255, 255, 255, 0.82);
-  border: 3px solid rgba(15, 23, 42, 0.22);
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid rgba(15, 23, 42, 0.28);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
   transition: all 0.4s ease;
 }
 
 .world-stage[data-biome="nether"] .subtitle-pill {
-  color: #fde68a;
-  background: rgba(24, 6, 6, 0.72);
-  border-color: rgba(249, 115, 22, 0.45);
+  color: #fef08a;
+  background: rgba(20, 4, 4, 0.86);
+  border-color: rgba(249, 115, 22, 0.55);
 }
 
 /* ==========================================================================
@@ -362,14 +362,14 @@ body {
 
 .globe-hint {
   position: absolute;
-  bottom: 4px;
+  bottom: 2px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 2px 10px;
-  background: rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  color: #f8fafc;
-  font-size: 17px;
+  padding: 3px 14px;
+  background: rgba(10, 14, 22, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+  font-size: 21px;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -377,12 +377,12 @@ body {
 /* Classic green Minecraft XP bar */
 .xp-hud {
   width: 100%;
-  max-width: 340px;
-  margin: 4px 0 20px;
+  max-width: 390px;
+  margin: 8px 0 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .xp-meta {
@@ -391,12 +391,17 @@ body {
   align-items: flex-end;
   justify-content: space-between;
   font-family: 'Silkscreen', monospace;
-  font-size: 11px;
-  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.75);
+  font-size: 14px;
+  color: #ffffff;
+  text-shadow:
+    2px 0 0 #0f172a,
+    -2px 0 0 #0f172a,
+    0 2px 0 #0f172a,
+    0 -2px 0 #0f172a;
 }
 
 .xp-level-num {
-  font-size: 18px;
+  font-size: 22px;
   color: #80ff20;
   text-shadow:
     2px 0 0 #142805,
@@ -408,7 +413,7 @@ body {
 
 .xp-bar-track {
   width: 100%;
-  height: 14px;
+  height: 16px;
   background: #1b2416;
   border: 3px solid #111111;
   box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.5), 0 3px 0 rgba(0, 0, 0, 0.3);
@@ -441,55 +446,55 @@ body {
    ========================================================================== */
 .oak-sign {
   width: 100%;
-  max-width: 640px;
-  background-color: #b78c56;
+  max-width: 720px;
+  background-color: #cca16a;
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(78, 52, 24, 0.18) 0px,
-      rgba(78, 52, 24, 0.18) 2px,
+      rgba(78, 52, 24, 0.13) 0px,
+      rgba(78, 52, 24, 0.13) 2px,
       transparent 2px,
-      transparent 28px
+      transparent 30px
     ),
     repeating-linear-gradient(
       90deg,
       rgba(255, 255, 255, 0.06) 0px,
       rgba(255, 255, 255, 0.06) 10px,
-      rgba(0, 0, 0, 0.04) 10px,
-      rgba(0, 0, 0, 0.04) 20px
+      rgba(0, 0, 0, 0.03) 10px,
+      rgba(0, 0, 0, 0.03) 20px
     );
-  border: 4px solid #593b1d;
+  border: 4px solid #4f3215;
   box-shadow:
-    inset 3px 3px 0 rgba(255, 232, 195, 0.36),
-    inset -3px -3px 0 rgba(62, 39, 16, 0.45),
+    inset 3px 3px 0 rgba(255, 238, 210, 0.45),
+    inset -3px -3px 0 rgba(62, 39, 16, 0.42),
     0 10px 26px rgba(0, 0, 0, 0.34);
-  padding: 18px 20px;
-  color: var(--ink-dark);
+  padding: 22px 24px;
+  color: #1c0f04;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 18px;
   text-align: left;
 }
 
 .sign-copy {
-  flex: 1 1 280px;
+  flex: 1 1 320px;
 }
 
 .sign-kicker {
   font-family: 'Silkscreen', monospace;
-  font-size: 11px;
-  color: var(--ink-mid);
+  font-size: 14px;
+  color: #3d2108;
   letter-spacing: 0.04em;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .sign-text {
   margin: 0;
-  font-size: 22px;
-  line-height: 1.2;
-  color: var(--ink-dark);
+  font-size: 27px;
+  line-height: 1.22;
+  color: #1c0f04;
 }
 
 .sign-actions {
@@ -573,8 +578,9 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 18px;
-  color: rgba(254, 243, 199, 0.92);
+  font-size: 21px;
+  color: #fffbeb;
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.55);
 }
 
 /* ==========================================================================
@@ -598,23 +604,23 @@ body {
 .book-page {
   position: relative;
   width: 100%;
-  max-width: 470px;
-  background-color: #f4e6c6;
+  max-width: 520px;
+  background-color: #f6ead0;
   background-image:
     radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35), transparent 55%),
     repeating-linear-gradient(
       0deg,
       transparent 0px,
-      transparent 27px,
-      rgba(146, 114, 70, 0.13) 27px,
-      rgba(146, 114, 70, 0.13) 28px
+      transparent 29px,
+      rgba(146, 114, 70, 0.13) 29px,
+      rgba(146, 114, 70, 0.13) 30px
     );
   border: 5px solid #6b4226;
   box-shadow:
     inset 0 0 0 3px #d9c398,
     0 20px 48px rgba(0, 0, 0, 0.6);
-  padding: 24px;
-  color: #3b2615;
+  padding: 26px;
+  color: #2b1a0a;
 }
 
 .book-close {
@@ -622,11 +628,11 @@ body {
   top: 12px;
   right: 12px;
   font-family: 'Silkscreen', monospace;
-  font-size: 12px;
-  padding: 4px 9px;
+  font-size: 13px;
+  padding: 5px 10px;
   background: #d9c398;
   border: 2px solid #6b4226;
-  color: #3b2615;
+  color: #2b1a0a;
   cursor: pointer;
 }
 
@@ -637,16 +643,16 @@ body {
 .book-tabs {
   display: flex;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .book-tab {
   font-family: 'Silkscreen', monospace;
-  font-size: 11px;
-  padding: 6px 10px;
+  font-size: 13px;
+  padding: 7px 12px;
   background: #e4d1aa;
   border: 2px solid #8c6239;
-  color: #5c3d22;
+  color: #4a2d12;
   cursor: pointer;
 }
 
@@ -658,41 +664,41 @@ body {
 
 .book-heading {
   margin: 0 0 8px;
-  font-size: 32px;
+  font-size: 38px;
   line-height: 1.05;
-  color: #2b1a0a;
+  color: #1c0f04;
 }
 
 .book-body {
-  margin: 0 0 12px;
-  font-size: 21px;
-  line-height: 1.3;
-  color: #3b2615;
+  margin: 0 0 14px;
+  font-size: 25px;
+  line-height: 1.28;
+  color: #2b1a0a;
 }
 
 .book-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .book-label {
   display: block;
   font-family: 'Silkscreen', monospace;
-  font-size: 10px;
-  color: #5c3d22;
-  margin-bottom: 4px;
+  font-size: 12px;
+  color: #4a2d12;
+  margin-bottom: 5px;
 }
 
 .book-input,
 .book-textarea {
   width: 100%;
-  padding: 8px 10px;
-  background: #fbf4e4;
+  padding: 9px 12px;
+  background: #fffaf0;
   border: 2px solid #8c6239;
   font-family: 'VT323', monospace;
-  font-size: 21px;
-  color: #2b1a0a;
+  font-size: 24px;
+  color: #1c0f04;
   outline: none;
 }
 
@@ -703,7 +709,7 @@ body {
 
 .book-textarea {
   resize: vertical;
-  min-height: 82px;
+  min-height: 92px;
 }
 
 .book-footer-row {
@@ -715,13 +721,13 @@ body {
 }
 
 .book-note-small {
-  font-size: 17px;
-  color: #6b4226;
+  font-size: 20px;
+  color: #593514;
 }
 
 .form-status {
   margin-top: 8px;
-  font-size: 20px;
+  font-size: 24px;
   line-height: 1.25;
   font-weight: bold;
 }
