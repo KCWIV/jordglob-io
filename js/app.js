@@ -166,7 +166,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// FormSubmit AJAX delivery -> kenny@kcwlabs.com
+// Web3Forms AJAX delivery -> kenny@kcwlabs.com (Cloudflare-backed, <500ms)
 inquiryForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   audio.playUiClick();
@@ -183,24 +183,31 @@ inquiryForm.addEventListener('submit', async (e) => {
   submitBtn.textContent = 'Sending...';
   formStatus.className = 'form-status hidden';
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+
   try {
-    const res = await fetch('https://formsubmit.co/ajax/kenny@kcwlabs.com', {
+    const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json'
       },
+      signal: controller.signal,
       body: JSON.stringify({
+        access_key: 'b430942d-74fc-4e34-9d0a-bb6c73a90c6f',
+        subject: `jordglob.io Domain Inquiry from ${name}`,
+        from_name: 'jordglob.io Billboard',
         name,
         email,
-        message,
-        _subject: `jordglob.io Domain Inquiry from ${name}`,
-        _template: 'table',
-        _captcha: 'false'
+        message
       })
     });
 
-    if (!res.ok) throw new Error('Submission failed');
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.message || 'Submission failed');
+    }
 
     formStatus.textContent = '✓ Page signed & sent! Expect a reply within 24 hours.';
     formStatus.className = 'form-status success';
@@ -208,9 +215,10 @@ inquiryForm.addEventListener('submit', async (e) => {
     audio.playLevelUp();
   } catch (err) {
     formStatus.innerHTML =
-      'Could not send automatically right now. You can also email <a href="mailto:kenny@kcwlabs.com?subject=jordglob.io%20Inquiry" style="color:#593514;text-decoration:underline;">kenny@kcwlabs.com</a> directly.';
+      'Could not send automatically right now. Email <a href="mailto:hello@jordglob.io?subject=jordglob.io%20Inquiry" style="color:#593514;text-decoration:underline;">hello@jordglob.io</a> directly!';
     formStatus.className = 'form-status error';
   } finally {
+    clearTimeout(timeoutId);
     submitBtn.disabled = false;
     submitBtn.textContent = 'Sign & Send';
   }
