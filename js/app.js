@@ -166,7 +166,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Web3Forms AJAX delivery -> kenny@kcwlabs.com (Cloudflare-backed, <500ms)
+// Web3Forms AJAX delivery to the owner's inbox
 inquiryForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   audio.playUiClick();
