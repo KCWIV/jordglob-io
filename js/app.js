@@ -5,7 +5,6 @@ const audio = new JordglobAudio();
 
 const stage = document.getElementById('world-stage');
 const ambientLayer = document.getElementById('ambient-layer');
-const splashBtn = document.getElementById('splash-btn');
 const xpFill = document.getElementById('xp-fill');
 const xpLevelEl = document.getElementById('xp-level');
 const xpCountEl = document.getElementById('xp-count');
@@ -109,25 +108,6 @@ function renderAmbientParticles(biome) {
 
 biomeButtons.forEach((btn) => {
   btn.addEventListener('click', () => setBiome(btn.dataset.setBiome));
-});
-
-// =========================================================================
-// SPLASH TEXT CYCLER
-// =========================================================================
-const splashes = [
-  'Swedish for Globe!',
-  '100% Blocky!',
-  'Tap the globe for XP!',
-  'Waiting for Stockholm!',
-  'Built block by block!',
-  'No creepers harmed!'
-];
-let splashIdx = 0;
-
-splashBtn.addEventListener('click', () => {
-  splashIdx = (splashIdx + 1) % splashes.length;
-  splashBtn.textContent = splashes[splashIdx];
-  audio.playUiClick();
 });
 
 // =========================================================================
